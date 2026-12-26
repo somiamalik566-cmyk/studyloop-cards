@@ -1,0 +1,16 @@
+const assert=require("node:assert/strict");
+const S=require("./study");
+const card={id:"a",front:"Q",back:"A",interval:0,due:0,reviews:0};
+assert.deepEqual(S.cleanCard({front:" Q ",back:" A "}),{front:"Q",back:"A"});
+assert.throws(()=>S.cleanCard({front:" ",back:"A"}));
+assert.throws(()=>S.cleanCard(null));
+assert.equal(S.review(card,"again",0).due,10*S.MINS);
+assert.equal(S.review(card,"good",0).due,S.DAY);
+assert.equal(S.review(card,"easy",0).due,3*S.DAY);
+assert.equal(S.review({...card,interval:4},"good",0).interval,8);
+assert.equal(S.review(card,"good",0).reviews,1);
+assert.deepEqual(S.dueCards([{due:10,id:"b"},{due:0,id:"a"},{due:20,id:"c"}],10).map(c=>c.id),["a","b"]);
+assert.deepEqual(S.importDeck('[{"front":"Q","back":"A"}]'),[{front:"Q",back:"A"}]);
+assert.throws(()=>S.importDeck('{"front":"Q"}'));
+assert.throws(()=>S.review(card,"nonsense",0));
+console.log("12 StudyLoop assertions passed");
